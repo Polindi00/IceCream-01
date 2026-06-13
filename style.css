@@ -1,0 +1,443 @@
+body {
+    /* Використовуємо вбудовані системні шрифти, які не потрібно завантажувати */
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    color: #2F2F2F;
+    background-color: #FFF7F9; /* Ніжний світлий фон */
+}
+
+/* Обмежувач ширини контенту для відповідності 12-колонковій сітці макета */
+main, header, footer {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* --- 2. Типографіка та Кнопки за макетом --- */
+h1, h2, h3 {
+    /* Arial Black ідеально замінює товстий акцентний шрифт без підключення */
+    font-family: 'Arial Black', 'Arial Bold', Gadget, sans-serif;
+    font-weight: 900;
+    text-transform: uppercase;
+    color: #D41443; /* Фірмовий темно-рожевий/бордовий */
+}
+
+button {
+    font-family: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    border: none;
+    transition: all 0.3s ease;
+}
+
+/* --- 3. Стилізація HEADER --- */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #FFA1B8; /* Рожевий фон першого екрану */
+    max-width: 100% !important;
+    padding: 20px min(10%, 120px);
+}
+
+header a {
+    text-decoration: none;
+    color: #FFFFFF;
+    font-weight: 700;
+    font-size: 16px;
+    margin: 0 15px;
+}
+
+header a:first-of-type {
+    color: #D41443; /* Активне посилання Home */
+}
+
+header button.white.button {
+    background-color: #FFFFFF;
+    color: #D41443;
+    padding: 12px 28px;
+    border-radius: 25px;
+    font-size: 14px;
+}
+
+/* --- 4. СЕКЦІЯ 1: HERO (Головна) --- */
+sectoin.fist, section.fist {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    background-color: #FFA1B8;
+    max-width: 100% !important;
+    padding: 40px min(10%, 120px) 80px;
+    margin-top: -1px;
+}
+
+sectoin.fist h2, section.fist h2 {
+    color: #FFFFFF;
+    font-size: 22px;
+    grid-column: 1;
+}
+
+sectoin.fist h1, section.fist h1 {
+    color: #FFFFFF;
+    font-size: 54px;
+    grid-column: 1;
+    margin-bottom: 20px;
+    letter-spacing: -1px;
+}
+
+/* Кнопки під заголовком */
+sectoin.fist button:nth-of-type(1), section.fist button:nth-of-type(1) {
+    background-color: #D41443;
+    color: #FFFFFF;
+    padding: 12px 28px;
+    border-radius: 25px;
+    justify-self: start;
+    display: inline-block;
+}
+
+sectoin.fist button:nth-of-type(2), section.fist button:nth-of-type(2) {
+    background: none;
+    color: #D41443;
+    text-decoration: underline;
+    justify-self: start;
+    padding: 12px;
+}
+
+/* Блоки з цифрами (Кафе та Траки) праворуч вгорі */
+sectoin.fist div, section.fist div {
+    grid-column: 2;
+    text-align: right;
+    align-self: start;
+    margin-bottom: 15px;
+    position: relative;
+    z-index: 5;
+}
+
+sectoin.fist div h1, section.fist div h1 {
+    font-size: 36px;
+    color: #D41443;
+    margin: 0;
+}
+
+sectoin.fist div p, section.fist div p {
+    color: #FFFFFF;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* Позиціонування головного морозива по центру */
+sectoin.fist img[alt="icecreame"], section.fist img[alt="icecreame"] {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 3;
+    max-height: 400px;
+}
+
+sectoin.fist img[alt="ellipse"], section.fist img[alt="ellipse"] {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1;
+}
+
+/* Текст опису внизу зліва */
+sectoin.fist p:of-type(1), section.fist > p {
+    grid-column: 1;
+    color: #FFFFFF;
+    font-size: 14px;
+    max-width: 250px;
+    margin-top: 40px;
+    line-height: 1.5;
+}
+
+sectoin.fist img:not([alt="icecreame"]):not([alt="ellipse"]), 
+section.fist img:not([alt="icecreame"]):not([alt="ellipse"]) {
+    display: none;
+}
+
+sectoin.fist button:nth-of-type(3), section.fist button:nth-of-type(3) {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #FFFFFF;
+    color: #D41443;
+    grid-column: 1;
+    margin-top: 10px;
+}
+
+/* --- 5. СЕКЦІЯ 2: PRODUCTS (Картки товарів) --- */
+main > sectoin:nth-of-type(2), main > section:nth-of-type(2) {
+    display: block;
+    padding: 120px 0 60px;
+    text-align: center;
+}
+
+main > sectoin:nth-of-type(2) > h3, main > section:nth-of-type(2) > h3 {
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 14px;
+    color: #FFA1B8;
+    letter-spacing: 0.04em;
+}
+
+main > sectoin:nth-of-type(2) > h1, main > section:nth-of-type(2) > h1 {
+    font-size: 36px;
+    margin-bottom: 80px;
+}
+
+/* Контейнери карток */
+main > sectoin:nth-of-type(2) > div, main > section:nth-of-type(2) > div {
+    display: inline-block;
+    width: 30%;
+    margin: 0 1.5%;
+    vertical-align: top;
+    border-radius: 24px;
+    padding: 100px 25px 40px;
+    position: relative;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+main > sectoin:nth-of-type(2) > div:nth-of-type(1), main > section:nth-of-type(2) > div:nth-of-type(1) { background-color: #FFA1B8; }
+main > sectoin:nth-of-type(2) > div:nth-of-type(2), main > section:nth-of-type(2) > div:nth-of-type(2) { background-color: #EFD4B1; }
+main > sectoin:nth-of-type(2) > div:nth-of-type(3), main > section:nth-of-type(2) > div:nth-of-type(3) { background-color: #B4E197; }
+
+main > sectoin:nth-of-type(2) > div img, main > section:nth-of-type(2) > div img {
+    position: absolute;
+    top: -80px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 160px;
+    height: auto;
+}
+
+main > sectoin:nth-of-type(2) > div h1, main > section:nth-of-type(2) > div h1 {
+    color: #FFFFFF;
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+main > sectoin:nth-of-type(2) > div p, main > section:nth-of-type(2) > div p {
+    color: #FFFFFF;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+main > sectoin:nth-of-type(2) > div button, main > section:nth-of-type(2) > div button {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: #FFFFFF;
+    color: #D41443;
+}
+
+/* --- 6. СЕКЦІЯ 3: HOW IT'S MADE (Про нас) --- */
+main > sectoin:nth-of-type(3), main > section:nth-of-type(3) {
+    background-color: #FFF0F3;
+    padding: 60px min(5%, 80px);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+}
+
+main > sectoin:nth-of-type(3) > h2, main > section:nth-of-type(3) > h2 { grid-column: 1 / span 2; text-align: center; font-family: inherit; font-size: 14px; color: #FFA1B8; }
+main > sectoin:nth-of-type(3) > h1, main > section:nth-of-type(3) > h1 { grid-column: 1 / span 2; text-align: center; font-size: 36px; margin-bottom: 30px; }
+
+main > sectoin:nth-of-type(3) > img:nth-of-type(1), main > section:nth-of-type(3) > img:nth-of-type(1) {
+    width: 100%;
+    border-radius: 20px;
+}
+main > sectoin:nth-of-type(3) > img:nth-of-type(2), main > section:nth-of-type(3) > img:nth-of-type(2) { display: none; }
+
+main > sectoin:nth-of-type(3) > h4, main > section:nth-of-type(3) > h4 {
+    font-size: 18px;
+    line-height: 1.6;
+    color: #2F2F2F;
+    font-weight: 700;
+}
+main > sectoin:nth-of-type(3) > p, main > section:nth-of-type(3) > p {
+    color: #7C7C7C;
+    font-size: 14px;
+    line-height: 1.8;
+}
+main > sectoin:nth-of-type(3) > button, main > section:nth-of-type(3) > button {
+    background-color: #FFFFFF;
+    color: #D41443;
+    padding: 12px 28px;
+    border-radius: 25px;
+    justify-self: start;
+}
+
+/* --- 7. СЕКЦІЯ 4: FEATURES (Цифри) --- */
+main > sectoin:nth-of-type(4), main > section:nth-of-type(4) {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    padding: 80px 0;
+}
+
+main > sectoin:nth-of-type(4) div, main > section:nth-of-type(4) div {
+    text-align: left;
+}
+
+main > sectoin:nth-of-type(4) div h1, main > section:nth-of-type(4) div h1 {
+    font-size: 48px;
+    color: #D41443;
+    margin: 15px 0 10px;
+}
+
+main > sectoin:nth-of-type(4) div p, main > section:nth-of-type(4) div p {
+    color: #7C7C7C;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* --- 8. СЕКЦІЯ 5: GALLERY --- */
+main > sectoin:nth-of-type(5), main > section:nth-of-type(5) {
+    padding: 40px 0;
+    text-align: center;
+}
+main > sectoin:nth-of-type(5) img, main > section:nth-of-type(5) img {
+    width: 100%;
+}
+
+/* --- 9. СЕКЦІЯ 6: TESTIMONIALS --- */
+main > section:nth-of-type(6) {
+    text-align: center;
+    padding: 60px 0;
+}
+main > section:nth-of-type(6) img {
+    margin: 10px auto;
+    display: block;
+}
+
+/* --- 10. СЕКЦІЯ 7: LOCATIONS --- */
+main > section:nth-of-type(7) {
+    padding: 80px 0;
+    text-align: center;
+}
+main > section:nth-of-type(7) > img { display: none; }
+
+main > section:nth-of-type(7) > div {
+    display: inline-block;
+    width: 30%;
+    margin: 0 1.5%;
+    background: #FFFFFF;
+    border-radius: 24px;
+    padding: 40px 30px;
+    text-align: left;
+    box-shadow: 0px 8px 30px rgba(212, 20, 67, 0.03);
+    vertical-align: top;
+    box-sizing: border-box;
+}
+
+main > section:nth-of-type(7) > div h4 {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 4px;
+    font-size: 12px;
+    color: #FFFFFF;
+    margin-bottom: 15px;
+    background-color: #F0A5A5;
+}
+main > section:nth-of-type(7) > div:nth-of-type(2) h4 {
+    background-color: #92CD46;
+}
+
+main > section:nth-of-type(7) > div h5 {
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+main > section:nth-of-type(7) > div p {
+    font-size: 14px;
+    color: #7C7C7C;
+}
+
+main > section:nth-of-type(7) > div p:nth-of-type(2),
+main > section:nth-of-type(7) > div p:nth-of-type(4) {
+    font-weight: bold;
+    color: #2F2F2F;
+}
+
+main > section:nth-of-type(7) > div p:nth-of-type(3),
+main > section:nth-of-type(7) > div p:nth-of-type(5) {
+    color: #FFA1B8;
+    margin-bottom: 10px;
+}
+
+main > section:nth-of-type(7) hr {
+    border: none;
+    border-top: 1px solid #FFE1E7;
+    margin: 15px 0;
+}
+
+main > section:nth-of-type(7) > button:nth-of-type(1) {
+    background-color: #D41443;
+    color: #FFFFFF;
+    padding: 12px 28px;
+    border-radius: 25px;
+    margin-top: 40px;
+    margin-right: 15px;
+}
+
+main > section:nth-of-type(7) > button:nth-of-type(2) {
+    background-color: #FFFFFF;
+    color: #D41443;
+    padding: 12px 28px;
+    border-radius: 25px;
+    margin-top: 40px;
+}
+
+/* --- 11. Стилізація FOOTER --- */
+footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #FFFFFF;
+    max-width: 100% !important;
+    padding: 60px min(10%, 120px) 20px;
+    border-top: 1px solid #FFE1E7;
+}
+
+footer h2 {
+    font-size: 18px;
+    color: #FFA1B8;
+    width: 50%;
+}
+
+footer h1 {
+    font-size: 30px;
+    width: 50%;
+    margin-top: -5px;
+}
+
+footer img {
+    margin-left: auto;
+}
+
+footer p:nth-of-type(1) {
+    width: 100%;
+    text-align: right;
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+footer hr {
+    width: 100%;
+    border: none;
+    border-top: 1px solid #EAEAEA;
+    margin: 30px 0 20px;
+}
+
+footer p:nth-of-type(2) {
+    width: 100%;
+    text-align: center;
+    font-size: 12px;
+    color: #7C7C7C;
+}
